@@ -1,15 +1,18 @@
 from fastapi import FastAPI
-from agent.agent_tools import daily_summary
-from agent import scheduler
-
+from fastapi.middleware.cors import CORSMiddleware
+from api.auth import router as auth_router
+from api.insights import router as insights_router
+from api.reminders import router as reminder_router
 app = FastAPI(title="Pregnancy AI Agent")
 
-@app.get("/")
-def health():
-    return {"status": "AI Agent running"}
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-@app.post("/daily-summary")
-def daily_summary_endpoint(data: dict):
-    return {
-        "summary": daily_summary(data)
-    }
+app.include_router(auth_router)
+app.include_router(insights_router)
+app.include_router(reminder_router)

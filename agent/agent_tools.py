@@ -1,28 +1,80 @@
 from agent.rag import get_rag
 from datetime import datetime
+from agent.rag import PregnancyRAG
+from sqlalchemy import text
 
-def daily_summary(data):
-    rag = get_rag()
+rag = PregnancyRAG()
 
-    water = data.get("water", 0)
-    sleep = data.get("sleep", 0)
-    symptoms = data.get("symptoms", [])
+def generate_daily_summary(db, user_id: int):
+    # 1️⃣ Get latest pregnancy
+    pregnancy = db.execute(text("""
+        SELECT id, current_week
+        FROM pregnancies
+        WHERE user_id = :uid AND is_active = TRUE
+        ORDER BY created_at DESC
+        LIMIT 1
+    """), {"uid": user_id}).fetchone()
 
-    advice = []
+    if not pregnancy:
+        return "No active pregnancy found."
 
-    if water < 8:
-        advice.append("Increase your water intake today.")
+    pregnancy_id, week = pregnancy
 
-    if sleep < 7:
-        advice.append("Try to get more rest.")
+    # 2️⃣ Get today's health log
+    health = db.execute(text("""
+        SELECT hl.id, wl.glasses, sl.hours
+        FROM health_logs hl
+        LEFT JOIN water_logs wl ON wl.health_log_id = hl.id
+        LEFT JOIN sleep_logs sl ON sl.health_log_id = hl.id
+        WHERE hl.user_id = :uid
+        ORDER BY hl.log_date DESC
+        LIMIT 1
+    """), {"uid": user_id}).fetchone()
 
-    if "pain" in symptoms:
-        advice.append("If pain continues, consider contacting your doctor.")
+    if not health:
+        return "No health data logged today."
 
-    rag_advice = rag.query("Give pregnancy care advice")
+    log_id, water, sleep = health
 
-    return {
-        "date": str(datetime.now()),
-        "agent_analysis": advice,
-        "rag_guidance": rag_advice
-    }
+    # 3️⃣ Apply safety rules
+    alerts = []
+    if water is not None and water < 8:
+        alerts.append("low water intake")
+    if sleep is not None and sleep < 6:
+        alerts.append("poor sleep")
+
+    # 4️⃣ Retrieve pregnancy knowledge (RAG)
+    knowledge = rag.get_week_knowledge(week)
+
+    hydration_tip = knowledge.get("hydration", "")
+    baby_info = knowledge.get("baby_development", "")
+
+    # 5️⃣ Generate explanation (LLM placeholder)
+    summary = f"""
+Pregnancy Week {week}
+
+Baby development:
+{baby_info}
+
+Today's health:
+- Water intake: {water or 'not logged'}
+- Sleep hours: {sleep or 'not logged'}
+
+"""
+
+    if alerts:
+        summary += "⚠️ Observations:\n"
+        for alert in alerts:
+            summary += f"- {alert}\n"
+        summary += f"\nAdvice: {hydration_tip}\n"
+    else:
+        summary += "✅ You are doing well today."
+
+    # 6️⃣ Save insight
+    db.execute(text("""
+        INSERT INTO ai_insights (user_id, insight_type, message)
+        VALUES (:uid, 'daily_summary', :msg)
+    """), {"uid": user_id, "msg": summary})
+    db.commit()
+
+    return summary
