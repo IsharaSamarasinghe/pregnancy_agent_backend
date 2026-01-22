@@ -1,0 +1,14 @@
+{
+  "1-12": {
+    "summary": "First trimester: fatigue, nausea, folic acid important.",
+    "recommendations": ["Take folic acid", "Drink water", "Rest well"]
+  },
+  "13-27": {
+    "summary": "Second trimester: baby grows fast, energy improves.",
+    "recommendations": ["Eat protein", "Walk daily", "Take calcium"]
+  },
+  "28-40": {
+    "summary": "Third trimester: baby growth, discomfort increases.",
+    "recommendations": ["Sleep on side", "Gentle exercise", "Doctor visits"]
+  }
+}

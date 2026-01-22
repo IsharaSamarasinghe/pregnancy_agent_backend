@@ -6,9 +6,9 @@ class Pregnancy(Base):
 
     id = Column(Integer, primary_key=True)
     user_id = Column(Integer, ForeignKey("users.id"))
-    last_period_date = Column(Date)
-    due_date_calculated = Column(Date)
-    current_week = Column(Integer)
+    last_period_date = Column(Date, nullable=False)
+    due_date_calculated = Column(Date, nullable=False)
+    current_week = Column(Integer, nullable=False)
     pregnancy_number = Column(Integer, default=1)
     has_complications = Column(Boolean, default=False)
     is_active = Column(Boolean, default=True)
