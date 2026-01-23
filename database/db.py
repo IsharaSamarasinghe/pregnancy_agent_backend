@@ -16,3 +16,13 @@ DB_URL = (
 engine = create_engine(DB_URL, echo=True)
 SessionLocal = sessionmaker(bind=engine, autoflush=False)
 Base = declarative_base()
+
+from models.user import User  # noqa
+from models.pregnancy import Pregnancy  # noqa
+from models.health_log import HealthLog  # noqa
+from models.water_log import WaterLog  # noqa
+from models.sleep_log import SleepLog  # noqa
+from models.symptom_log import SymptomLog  # noqa
+
+#  Create tables if not exists
+Base.metadata.create_all(bind=engine)

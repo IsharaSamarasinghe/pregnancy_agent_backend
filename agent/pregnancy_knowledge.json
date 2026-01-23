@@ -1,14 +1,515 @@
 {
-  "1-12": {
-    "summary": "First trimester: fatigue, nausea, folic acid important.",
-    "recommendations": ["Take folic acid", "Drink water", "Rest well"]
+  "general": {
+    "danger_signs": [
+      "Heavy vaginal bleeding",
+      "Severe abdominal pain",
+      "Severe or persistent headache, blurred vision",
+      "Fainting, severe dizziness",
+      "High fever",
+      "Painful urination or signs of infection",
+      "Sudden swelling of face/hands",
+      "Reduced fetal movement (later pregnancy)",
+      "Leaking fluid from vagina",
+      "Chest pain or shortness of breath"
+    ],
+    "hydration_tip": "Aim for about 8–10 glasses of water daily unless your doctor advises otherwise.",
+    "nutrition_tip": "Try balanced meals: protein, complex carbs, healthy fats, fruits and vegetables.",
+    "sleep_tip": "Aim for 7–9 hours. Use pillows for support and avoid heavy meals right before bed."
   },
-  "13-27": {
-    "summary": "Second trimester: baby grows fast, energy improves.",
-    "recommendations": ["Eat protein", "Walk daily", "Take calcium"]
+  "topics": {
+    "water": {
+      "answer": "Hydration helps prevent constipation, urinary infections and supports blood volume. Sip frequently and keep a bottle nearby. If you have swelling or medical advice, follow your doctor’s guidance."
+    },
+    "sleep": {
+      "answer": "Try side sleeping (especially later pregnancy), use pillows between knees and behind your back, keep the room cool, and reduce screens before bed."
+    },
+    "food": {
+      "answer": "Focus on protein, iron and calcium. Avoid alcohol, unpasteurized dairy, raw/undercooked meat/fish/eggs, and limit caffeine."
+    },
+    "exercise": {
+      "answer": "Walking, gentle stretching and prenatal yoga are usually safe if approved. Avoid high-risk falls, overheating and heavy lifting."
+    }
   },
-  "28-40": {
-    "summary": "Third trimester: baby growth, discomfort increases.",
-    "recommendations": ["Sleep on side", "Gentle exercise", "Doctor visits"]
+  "weeks": {
+    "1": {
+      "baby_size": "Tiny seed",
+      "summary": "Week 1 is usually counted from your last period. Your body is preparing for ovulation.",
+      "mother_changes": ["Period may be happening", "Hormones begin cycle changes"],
+      "baby_development": ["Pregnancy not implanted yet (calendar-based week)"],
+      "recommendations": ["Start folic acid (400mcg)", "Hydrate well", "Plan healthy meals"],
+      "faqs": {
+        "food": "Start balanced meals and folic acid. Avoid alcohol and smoking.",
+        "pain": "Mild cramps can happen with menstruation.",
+        "sleep": "Normal sleep routine is fine."
+      }
+    },
+    "2": {
+      "baby_size": "Tiny seed",
+      "summary": "Week 2 is still pre-pregnancy for many. Ovulation may occur and fertilization can happen.",
+      "mother_changes": ["Ovulation", "Possible mild pelvic sensations"],
+      "baby_development": ["Egg may be released; fertilization may occur"],
+      "recommendations": ["Folic acid daily", "Avoid alcohol/smoking", "Stay active gently"],
+      "faqs": {
+        "food": "Focus iron + folate foods (leafy greens, beans).",
+        "pain": "Ovulation pain can be mild.",
+        "sleep": "Keep good routine."
+      }
+    },
+    "3": {
+      "baby_size": "Poppy seed",
+      "summary": "Fertilization may have occurred and the embryo begins early cell division.",
+      "mother_changes": ["Some feel nothing yet", "Mild bloating possible"],
+      "baby_development": ["Cell division begins", "Embryo travels toward uterus"],
+      "recommendations": ["Folic acid", "Avoid unsafe meds", "Hydrate"],
+      "faqs": {
+        "food": "Avoid raw/undercooked foods.",
+        "pain": "Mild cramping can occur.",
+        "sleep": "If tired, rest more."
+      }
+    },
+    "4": {
+      "baby_size": "Poppy seed",
+      "summary": "Implantation can occur and pregnancy hormone (hCG) starts rising.",
+      "mother_changes": ["Missed period may occur", "Breast tenderness", "Mild cramps"],
+      "baby_development": ["Implantation", "Placenta starts forming"],
+      "recommendations": ["Take folic acid", "Light meals if nauseous", "Book first checkup"],
+      "faqs": {
+        "food": "Small frequent meals can help nausea.",
+        "pain": "Light cramps can be normal; heavy bleeding is not.",
+        "sleep": "Rest if fatigue starts."
+      }
+    },
+    "5": {
+      "baby_size": "Sesame seed",
+      "summary": "Early pregnancy symptoms often begin. Hormones rise quickly.",
+      "mother_changes": ["Nausea", "Fatigue", "Mood changes"],
+      "baby_development": ["Neural tube begins forming", "Heart structure starts"],
+      "recommendations": ["Folic acid daily", "Hydration", "Ginger/ small meals for nausea"],
+      "faqs": {
+        "food": "Try bland foods (toast, bananas) if nauseous.",
+        "pain": "Mild cramping can happen.",
+        "sleep": "Sleep more; fatigue is common."
+      }
+    },
+    "6": {
+      "baby_size": "Lentil",
+      "summary": "Symptoms like nausea and tiredness may increase. Body adapts to hormones.",
+      "mother_changes": ["Morning sickness", "Breast changes", "Frequent urination"],
+      "baby_development": ["Heartbeat may begin", "Brain and spinal cord develop"],
+      "recommendations": ["Hydrate", "Prenatal vitamins", "Avoid strong smells if nauseous"],
+      "faqs": {
+        "food": "Protein snacks help nausea (nuts, yogurt).",
+        "pain": "Light cramps ok; severe pain needs care.",
+        "sleep": "Short naps can help."
+      }
+    },
+    "7": {
+      "baby_size": "Blueberry",
+      "summary": "First trimester continues. Many feel nausea and fatigue.",
+      "mother_changes": ["Nausea/vomiting", "Food aversions", "Sensitivity to smells"],
+      "baby_development": ["Face features begin", "Limb buds develop"],
+      "recommendations": ["Small frequent meals", "Hydration", "Rest often"],
+      "faqs": {
+        "food": "Avoid oily/spicy foods if they trigger nausea.",
+        "pain": "Mild discomfort is common.",
+        "sleep": "Try earlier bedtime."
+      }
+    },
+    "8": {
+      "baby_size": "Raspberry",
+      "summary": "Your body is working hard. Symptoms can peak around this time.",
+      "mother_changes": ["Fatigue", "Nausea", "Constipation"],
+      "baby_development": ["Major organs forming", "Fingers/toes begin"],
+      "recommendations": ["Fiber foods", "Water", "Gentle walking"],
+      "faqs": {
+        "food": "Add fiber (oats, fruits) for constipation.",
+        "pain": "If sharp severe pain, consult doctor.",
+        "sleep": "Support pillows if needed."
+      }
+    },
+    "9": {
+      "baby_size": "Cherry",
+      "summary": "Hormones are high. You may feel emotional changes.",
+      "mother_changes": ["Mood swings", "Heartburn", "Bloating"],
+      "baby_development": ["Muscles develop", "Baby may start moving (not felt yet)"],
+      "recommendations": ["Avoid big late meals", "Hydrate", "Prenatal checkups"],
+      "faqs": {
+        "food": "Eat smaller meals to reduce heartburn.",
+        "pain": "Gas pain can happen.",
+        "sleep": "Try head elevation if heartburn."
+      }
+    },
+    "10": {
+      "baby_size": "Strawberry",
+      "summary": "Baby is now called a fetus. Many organs are formed and start working.",
+      "mother_changes": ["Nausea may continue", "Fatigue", "Breast growth"],
+      "baby_development": ["Organs formed", "Fingers and toes clearer"],
+      "recommendations": ["Prenatal vitamins", "Hydration", "Light exercise"],
+      "faqs": {
+        "food": "Balanced diet; add iron foods.",
+        "pain": "Round ligament discomfort may start mildly.",
+        "sleep": "Rest whenever possible."
+      }
+    },
+    "11": {
+      "baby_size": "Lime",
+      "summary": "First trimester nearing end. Some symptoms start easing soon.",
+      "mother_changes": ["Less nausea for some", "More energy slowly"],
+      "baby_development": ["Bones harden", "Baby movements increase (still not felt)"],
+      "recommendations": ["Calcium + vitamin D", "Healthy snacks", "Hydration"],
+      "faqs": {
+        "food": "Add calcium foods (milk, yogurt).",
+        "pain": "Mild pulling sensations may occur.",
+        "sleep": "Improve sleep hygiene."
+      }
+    },
+    "12": {
+      "baby_size": "Plum",
+      "summary": "End of first trimester. Risk of miscarriage reduces for many.",
+      "mother_changes": ["Energy may improve", "Less nausea", "Bump may start"],
+      "baby_development": ["Reflexes develop", "Facial features formed"],
+      "recommendations": ["Continue prenatal visits", "Hydrate", "Gentle exercise"],
+      "faqs": {
+        "food": "Balanced meals and iron/folate foods.",
+        "pain": "Mild cramps can happen; bleeding is concerning.",
+        "sleep": "Try consistent bedtime."
+      }
+    },
+    "13": {
+      "baby_size": "Lemon",
+      "summary": "Second trimester begins for many. Symptoms often improve.",
+      "mother_changes": ["More energy", "Less nausea", "Increased appetite"],
+      "baby_development": ["Baby grows fast", "Vocal cords form"],
+      "recommendations": ["Protein daily", "Walk regularly", "Stay hydrated"],
+      "faqs": {
+        "food": "Increase protein and calcium.",
+        "pain": "Round ligament pain may occur.",
+        "sleep": "Side sleeping may feel better."
+      }
+    },
+    "14": {
+      "baby_size": "Peach",
+      "summary": "Many feel better now. Body changes become more visible.",
+      "mother_changes": ["Glowing skin for some", "Bump growth", "Nasal congestion"],
+      "baby_development": ["Baby can make facial expressions", "Kidneys work"],
+      "recommendations": ["Balanced meals", "Manage posture", "Light stretching"],
+      "faqs": {
+        "food": "Eat fruits/vegetables daily.",
+        "pain": "Back pain can begin; posture helps.",
+        "sleep": "Use pillow support."
+      }
+    },
+    "15": {
+      "baby_size": "Apple",
+      "summary": "Baby growth continues. You may notice appetite changes and mild aches.",
+      "mother_changes": ["Round ligament pain", "Back discomfort", "Mood changes"],
+      "baby_development": ["Bones developing", "Baby hears muffled sounds"],
+      "recommendations": ["Calcium foods", "Gentle exercise", "Hydration"],
+      "faqs": {
+        "food": "Add calcium and iron regularly.",
+        "pain": "Stretch gently for ligament pain.",
+        "sleep": "Side sleeping with pillow can help."
+      }
+    },
+    "16": {
+      "baby_size": "Avocado 🥑",
+      "summary": "Week 16 is part of the second trimester. Energy often improves and baby growth is rapid.",
+      "mother_changes": ["More energy and appetite", "Growing bump", "Possible round ligament pain"],
+      "baby_development": ["Baby is growing fast", "Facial muscles developing", "More coordinated movements"],
+      "recommendations": ["Drink 8–10 glasses of water", "Include calcium foods + protein daily", "Gentle stretching for back/hips", "Attend prenatal checkups"],
+      "faqs": {
+        "food": "Focus on protein + calcium + iron. Avoid raw/undercooked foods.",
+        "pain": "Mild ligament pain can happen. If severe pain/bleeding, contact doctor.",
+        "sleep": "Side sleeping with pillow between knees can help."
+      }
+    },
+    "17": {
+      "baby_size": "Pear",
+      "summary": "Baby continues rapid growth. Some may start feeling tiny flutters soon.",
+      "mother_changes": ["Back pain", "Stretch marks may begin", "Nasal stuffiness"],
+      "baby_development": ["Fat begins developing", "Baby practices swallowing"],
+      "recommendations": ["Hydrate", "Moisturize skin", "Good posture and walking"],
+      "faqs": {
+        "food": "Add omega-3 foods (fish approved) and nuts.",
+        "pain": "Back pain—stretch and posture.",
+        "sleep": "Support belly with pillow."
+      }
+    },
+    "18": {
+      "baby_size": "Sweet potato",
+      "summary": "Many start feeling baby movement (quickening).",
+      "mother_changes": ["Possible flutter kicks", "Increased appetite", "Leg cramps"],
+      "baby_development": ["Hearing develops", "Nervous system grows"],
+      "recommendations": ["Magnesium foods (nuts)", "Hydration", "Gentle leg stretches"],
+      "faqs": {
+        "food": "Balanced meals; add iron.",
+        "pain": "Leg cramps: stretch calf, hydrate.",
+        "sleep": "Try side sleeping."
+      }
+    },
+    "19": {
+      "baby_size": "Mango",
+      "summary": "Baby senses are developing. Movements may become more noticeable.",
+      "mother_changes": ["Round ligament pain", "Heartburn", "Back aches"],
+      "baby_development": ["Senses develop", "Vernix begins forming"],
+      "recommendations": ["Smaller meals for heartburn", "Walk daily", "Hydration"],
+      "faqs": {
+        "food": "Avoid spicy triggers if heartburn.",
+        "pain": "Mild discomfort normal; severe pain needs doctor.",
+        "sleep": "Elevate head for reflux."
+      }
+    },
+    "20": {
+      "baby_size": "Banana",
+      "summary": "Halfway point for many. Anatomy scan often happens around now.",
+      "mother_changes": ["Belly grows", "More baby movement", "Back pain"],
+      "baby_development": ["Major anatomy visible", "Hair/nails start growing"],
+      "recommendations": ["Attend scan/checkups", "Supportive shoes", "Hydrate"],
+      "faqs": {
+        "food": "Protein + veggies; reduce sugary snacks.",
+        "pain": "Back pain—posture and stretching.",
+        "sleep": "Use pillow support."
+      }
+    },
+    "21": {
+      "baby_size": "Carrot",
+      "summary": "Baby is active; you may notice patterns of movement.",
+      "mother_changes": ["Stretching sensations", "Increased discharge", "Varicose veins may appear"],
+      "baby_development": ["Digestive system develops", "More coordinated movement"],
+      "recommendations": ["Move often", "Hydrate", "Elevate legs if swelling"],
+      "faqs": {
+        "food": "Add fiber for digestion.",
+        "pain": "Pelvic pressure can occur.",
+        "sleep": "Side sleep helps circulation."
+      }
+    },
+    "22": {
+      "baby_size": "Papaya",
+      "summary": "Second trimester comfort continues for many, though aches can increase.",
+      "mother_changes": ["Back pain", "Foot swelling", "Skin changes"],
+      "baby_development": ["Taste buds develop", "More fat buildup"],
+      "recommendations": ["Comfortable footwear", "Hydrate", "Gentle exercise"],
+      "faqs": {
+        "food": "Reduce salty foods if swelling.",
+        "pain": "Support belt may help.",
+        "sleep": "Pillow between knees."
+      }
+    },
+    "23": {
+      "baby_size": "Grapefruit",
+      "summary": "Baby hearing improves. Mom may feel stronger movements.",
+      "mother_changes": ["Sleep discomfort", "Heartburn", "Leg cramps"],
+      "baby_development": ["Lungs developing", "Responds to sound"],
+      "recommendations": ["Small meals", "Stretch calves", "Hydration"],
+      "faqs": {
+        "food": "Avoid heavy meals at night.",
+        "pain": "Cramps: hydrate and stretch.",
+        "sleep": "Try left side sleeping."
+      }
+    },
+    "24": {
+      "baby_size": "Corn",
+      "summary": "Baby is growing steadily. Some tests like glucose screening may be upcoming.",
+      "mother_changes": ["Back pain", "Bigger appetite", "Possible swelling"],
+      "baby_development": ["Lung branches develop", "Skin still thin"],
+      "recommendations": ["Prenatal visits", "Hydrate", "Balanced carbs and protein"],
+      "faqs": {
+        "food": "Choose complex carbs (brown rice).",
+        "pain": "Back support helps.",
+        "sleep": "Pillow support."
+      }
+    },
+    "25": {
+      "baby_size": "Rutabaga",
+      "summary": "Baby growth continues; movements may be stronger and regular.",
+      "mother_changes": ["Shortness of breath mild", "Heartburn", "Sleep disturbance"],
+      "baby_development": ["More fat", "Hand grasp develops"],
+      "recommendations": ["Slow breathing exercises", "Smaller meals", "Hydrate"],
+      "faqs": {
+        "food": "Avoid spicy food if reflux.",
+        "pain": "Pelvic pressure can happen.",
+        "sleep": "Side sleeping recommended."
+      }
+    },
+    "26": {
+      "baby_size": "Zucchini",
+      "summary": "Baby responds more to sound. You may feel more stretching and pressure.",
+      "mother_changes": ["Back/hip pain", "Braxton Hicks may begin", "Fatigue"],
+      "baby_development": ["Eyes begin opening", "More brain development"],
+      "recommendations": ["Hydrate", "Rest", "Gentle stretching"],
+      "faqs": {
+        "food": "Protein and calcium daily.",
+        "pain": "Braxton Hicks can be normal; painful regular contractions need care.",
+        "sleep": "Use pillows."
+      }
+    },
+    "27": {
+      "baby_size": "Cauliflower",
+      "summary": "End of second trimester. Third trimester is near.",
+      "mother_changes": ["More fatigue", "Swelling", "Back pain"],
+      "baby_development": ["Brain growth", "More fat storage"],
+      "recommendations": ["Rest more", "Hydration", "Reduce standing long"],
+      "faqs": {
+        "food": "Iron foods to prevent anemia.",
+        "pain": "Back pain—gentle exercise.",
+        "sleep": "Side sleeping; keep pillows."
+      }
+    },
+    "28": {
+      "baby_size": "Eggplant",
+      "summary": "Third trimester begins. Baby movements are important to monitor.",
+      "mother_changes": ["Shortness of breath", "Heartburn", "Sleep issues"],
+      "baby_development": ["Eyes blink", "More fat storage"],
+      "recommendations": ["Track baby movement", "Small meals", "Sleep on side"],
+      "faqs": {
+        "food": "Smaller meals, less caffeine.",
+        "pain": "Pelvic pressure common.",
+        "sleep": "Left side sleep helps circulation."
+      }
+    },
+    "29": {
+      "baby_size": "Butternut squash",
+      "summary": "Baby grows quickly. Mom may feel heavier and more tired.",
+      "mother_changes": ["Back pain", "Swelling", "Frequent urination"],
+      "baby_development": ["Muscle and fat increase", "Bones develop"],
+      "recommendations": ["Elevate legs", "Hydrate", "Gentle walk"],
+      "faqs": {
+        "food": "Reduce salty processed foods.",
+        "pain": "Back pain: posture + stretches.",
+        "sleep": "Support belly."
+      }
+    },
+    "30": {
+      "baby_size": "Cabbage",
+      "summary": "Baby brain development continues. You may have stronger Braxton Hicks.",
+      "mother_changes": ["Braxton Hicks", "Fatigue", "Heartburn"],
+      "baby_development": ["Brain growth", "Baby practices breathing"],
+      "recommendations": ["Hydrate", "Rest", "Call doctor for regular painful contractions"],
+      "faqs": {
+        "food": "Smaller meals for reflux.",
+        "pain": "If contractions regular and painful seek care.",
+        "sleep": "Pillows support."
+      }
+    },
+    "31": {
+      "baby_size": "Coconut",
+      "summary": "Your belly is bigger; discomfort increases for many.",
+      "mother_changes": ["Back/hip pain", "Sleep difficulty", "Swelling"],
+      "baby_development": ["More fat", "More movement patterns"],
+      "recommendations": ["Warm shower for aches", "Hydrate", "Light stretching"],
+      "faqs": {
+        "food": "Fiber foods help constipation.",
+        "pain": "Hip pain: side sleeping with pillow.",
+        "sleep": "Short naps can help."
+      }
+    },
+    "32": {
+      "baby_size": "Squash",
+      "summary": "Baby is gaining weight. You may have more pressure in pelvis.",
+      "mother_changes": ["Pelvic pressure", "More urination", "Fatigue"],
+      "baby_development": ["Lung maturation", "Weight gain"],
+      "recommendations": ["Rest", "Hydrate", "Monitor baby movements"],
+      "faqs": {
+        "food": "Protein helps growth.",
+        "pain": "Pelvic pressure common; severe pain needs doctor.",
+        "sleep": "Side sleeping with pillows."
+      }
+    },
+    "33": {
+      "baby_size": "Pineapple",
+      "summary": "Baby is getting ready for birth; movements may feel different as space reduces.",
+      "mother_changes": ["Shortness of breath", "Back pain", "Swollen feet"],
+      "baby_development": ["Skull bones flexible", "Immune system develops"],
+      "recommendations": ["Elevate legs", "Stay hydrated", "Gentle walks"],
+      "faqs": {
+        "food": "Limit salty snacks.",
+        "pain": "Back pain: posture support.",
+        "sleep": "Use pillows, relax breathing."
+      }
+    },
+    "34": {
+      "baby_size": "Cantaloupe",
+      "summary": "Baby lungs mature more. You may feel heavy and tired.",
+      "mother_changes": ["Fatigue", "Braxton Hicks", "Pelvic aches"],
+      "baby_development": ["Fat increases", "Lungs close to mature"],
+      "recommendations": ["Rest more", "Hydrate", "Prepare hospital bag"],
+      "faqs": {
+        "food": "Small meals for heartburn.",
+        "pain": "If contractions regular call doctor.",
+        "sleep": "Nap and side sleep."
+      }
+    },
+    "35": {
+      "baby_size": "Honeydew melon",
+      "summary": "Baby is close to full term soon. Mom may feel more pelvic pressure.",
+      "mother_changes": ["Pelvic pressure", "Back pain", "Sleep difficulty"],
+      "baby_development": ["Weight gain", "Kidneys and liver mature"],
+      "recommendations": ["Monitor movements", "Hydrate", "Gentle stretching"],
+      "faqs": {
+        "food": "Avoid heavy meals at night.",
+        "pain": "Sharp severe pain needs evaluation.",
+        "sleep": "Side sleep with pillows."
+      }
+    },
+    "36": {
+      "baby_size": "Romaine lettuce",
+      "summary": "Baby may drop lower (lightening). Breathing can get easier but pelvic pressure increases.",
+      "mother_changes": ["More pelvic pressure", "Frequent urination", "Possible nesting energy"],
+      "baby_development": ["Baby gets into position", "More weight gain"],
+      "recommendations": ["Prepare for labor signs", "Rest", "Stay hydrated"],
+      "faqs": {
+        "food": "Keep meals light and nutritious.",
+        "pain": "Contractions timing matters; regular painful contractions -> doctor.",
+        "sleep": "Rest whenever possible."
+      }
+    },
+    "37": {
+      "baby_size": "Swiss chard",
+      "summary": "Early full term for many. Baby is considered near-ready for birth.",
+      "mother_changes": ["Contractions may increase", "Pelvic pressure", "Fatigue"],
+      "baby_development": ["Lungs mature", "Practices breathing"],
+      "recommendations": ["Know labor signs", "Monitor movements", "Keep hospital contact ready"],
+      "faqs": {
+        "food": "Stay hydrated and eat light meals.",
+        "pain": "If water breaks or bleeding occurs seek care.",
+        "sleep": "Rest and short naps."
+      }
+    },
+    "38": {
+      "baby_size": "Leek",
+      "summary": "Baby continues gaining weight; movement may feel more rolling than kicking.",
+      "mother_changes": ["Back pain", "Swelling", "Sleep difficulty"],
+      "baby_development": ["More fat", "Brain growth continues"],
+      "recommendations": ["Gentle walks", "Hydrate", "Keep monitoring movements"],
+      "faqs": {
+        "food": "Fiber foods help constipation.",
+        "pain": "Severe headache/vision changes need care.",
+        "sleep": "Try pillows and breathing."
+      }
+    },
+    "39": {
+      "baby_size": "Watermelon",
+      "summary": "Baby is full term. Labor may start anytime.",
+      "mother_changes": ["Strong pelvic pressure", "Braxton Hicks", "Fatigue"],
+      "baby_development": ["Ready for birth", "Organs mature"],
+      "recommendations": ["Prepare for delivery", "Rest", "Hydrate"],
+      "faqs": {
+        "food": "Light meals; avoid heavy fried foods.",
+        "pain": "Regular painful contractions -> go to hospital.",
+        "sleep": "Rest when you can."
+      }
+    },
+    "40": {
+      "baby_size": "Pumpkin",
+      "summary": "Due week. Baby is ready; some pregnancies go slightly beyond.",
+      "mother_changes": ["Waiting for labor", "Fatigue", "Anxiety/excitement"],
+      "baby_development": ["Baby fully developed", "Ready to be born"],
+      "recommendations": ["Follow doctor advice", "Monitor movements", "Go to hospital if labor signs appear"],
+      "faqs": {
+        "food": "Eat small nutritious meals and hydrate.",
+        "pain": "Contractions that get regular/strong -> hospital.",
+        "sleep": "Rest and keep calm breathing."
+      }
+    }
   }
 }

@@ -16,20 +16,34 @@ def get_db():
 
 @router.get("/{user_id}")
 def get_daily_insight(user_id: int, db: Session = Depends(get_db)):
-    pregnancy = db.query(Pregnancy).filter(
-        Pregnancy.user_id == user_id,
-        Pregnancy.is_active == True
-    ).first()
+    pregnancy = (
+        db.query(Pregnancy)
+        .filter(Pregnancy.user_id == user_id, Pregnancy.is_active == True)
+        .first()
+    )
 
     if not pregnancy:
-        return {"summary": "No pregnancy data found"}
+        return {
+            "week": 0,
+            "summary": "No pregnancy data found",
+            "risk": {},
+            "trends": {},
+            "recommendations": []
+        }
 
     week = pregnancy.current_week or 1
-    knowledge = rag.get_week_knowledge(week)
+    knowledge = rag.get_week_knowledge(week) or {}
+
+    summary = knowledge.get("summary", "You are doing well. Keep following healthy habits.")
+    recommendations = knowledge.get("recommendations", [
+        "Drink enough water",
+        "Get good sleep",
+        "Eat balanced meals"
+    ])
 
     return {
         "week": week,
-        "summary": knowledge["summary"],
+        "summary": summary,
         "risk": {
             "dehydration": "Low",
             "fatigue": "Medium" if week > 28 else "Low"
@@ -39,5 +53,5 @@ def get_daily_insight(user_id: int, db: Session = Depends(get_db)):
             "sleep": "Stable",
             "baby_movement": "Normal"
         },
-        "recommendations": knowledge["recommendations"]
+        "recommendations": recommendations
     }
